@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Adrián Durán · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#1e1408;--bg2:#2a1c0a;--bg3:#342210;
+  --gold:#C8A96E;--gold2:#E8D5A0;--gold3:#f5e9c0;
+  --shk:#4FC3C8;--shk2:#7EDDE0;
+  --txt:#F0E6CC;--txt2:#C8B898;--txt3:#9a8a6e;
+  --red:#E05050;--red2:#ff7070;
+  --panel:rgba(15,8,2,.88);--panel2:rgba(25,14,4,.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* ── TOPO PATTERN ── */
+.topo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cellipse cx='40' cy='40' rx='36' ry='28' fill='none' stroke='rgba(200,169,110,0.07)' stroke-width='1'/%3E%3Cellipse cx='40' cy='40' rx='24' ry='16' fill='none' stroke='rgba(200,169,110,0.05)' stroke-width='1'/%3E%3C/svg%3E"),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-size:80px 80px,auto}
+
+/* ── SCROLL REVEAL ── */
+.r{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.r.v{opacity:1;transform:none}
+
+/* ── TOPBAR ── */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:.8rem 5vw;background:linear-gradient(to bottom,rgba(15,8,2,.97),transparent);transition:opacity .4s}
+#topbar .mark{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold);letter-spacing:.15em;text-decoration:none}
+#topbar nav{display:flex;gap:2rem}
+#topbar nav a{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.14em;color:var(--txt2);text-decoration:none;text-transform:uppercase;transition:color .2s}
+#topbar nav a:hover{color:var(--shk)}
+
+/* ── SECTION BASE ── */
+section{min-height:100vh;padding:7rem 5vw 5rem;position:relative}
+.ew{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.35em;color:var(--shk);text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.7rem}
+.ew::after{content:'';flex:0 0 80px;height:1px;background:var(--shk);opacity:.3}
+.st{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;color:var(--gold2);margin-bottom:2.5rem;letter-spacing:.04em}
+.div{height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.2;margin-bottom:2.5rem}
+
+/* ════════════════════════════════════════
+   §1 PRESENTACIÓN
+════════════════════════════════════════ */
+#hero{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;min-height:100vh;padding:5rem 5vw}
+
+.hero-sheikah{width:min(260px,55vw);margin-bottom:2.5rem;opacity:.18}
+.hero-name{font-family:'Cinzel',serif;font-size:clamp(2.4rem,7vw,5.2rem);font-weight:700;color:var(--gold2);letter-spacing:.06em;text-shadow:0 2px 30px rgba(200,169,110,.35);line-height:1.05}
+.hero-sub{font-family:'Cinzel',serif;font-size:clamp(.75rem,1.5vw,.95rem);letter-spacing:.28em;color:var(--shk);margin:.6rem 0 2.2rem;text-transform:uppercase}
+
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:760px;width:100%;margin:0 auto 2.8rem}
+@media(max-width:600px){.profile-grid{grid-template-columns:1fr}}
+.pcard{background:var(--panel2);border:1px solid rgba(200,169,110,.15);border-radius:4px;padding:1.1rem 1.3rem;text-align:left}
+.pcard-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.28em;color:var(--shk);text-transform:uppercase;margin-bottom:.45rem}
+.pcard-val{font-size:.9rem;color:var(--txt2);line-height:1.55}
+.pcard-val strong{color:var(--gold2);font-weight:700}
+.pcard.full{grid-column:1/-1}
+
+.quote-block{max-width:600px;margin:0 auto;border-left:2px solid var(--gold);padding:.9rem 1.4rem;background:var(--panel);border-radius:0 4px 4px 0}
+.quote-block blockquote{font-style:italic;font-size:clamp(.88rem,1.6vw,1.05rem);color:var(--txt2);line-height:1.7;margin-bottom:.5rem}
+.quote-block cite{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+
+/* ════════════════════════════════════════
+   §2 JUEGO PIXEL ART
+════════════════════════════════════════ */
+#game-section{background:var(--bg2);display:flex;flex-direction:column;align-items:center}
+.game-wrap{position:relative;width:100%;max-width:700px;margin:0 auto}
+#game-canvas{display:block;width:100%;border:2px solid var(--gold);border-radius:4px;image-rendering:pixelated;image-rendering:crisp-edges;background:#0a1a0a}
+.game-hud{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.12em;color:var(--txt2)}
+.game-controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+.game-controls kbd{background:var(--panel2);border:1px solid rgba(200,169,110,.25);color:var(--gold2);font-family:'Lato',sans-serif;font-size:.72rem;padding:.2rem .55rem;border-radius:3px}
+.game-msg{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.12em;color:var(--shk);text-align:center;margin-top:.5rem;min-height:1.2em}
+
+/* ════════════════════════════════════════
+   §3 CV
+════════════════════════════════════════ */
+#cv{background:var(--bg3)}
+.cv-inner{max-width:820px;margin:0 auto}
+.cv-header{text-align:center;margin-bottom:2rem}
+.cv-name{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:700;color:var(--gold2)}
+.cv-role{font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.2em;color:var(--shk);text-transform:uppercase;margin:.4rem 0}
+.cv-contact{font-size:.85rem;color:var(--txt2);margin-top:.5rem}
+.cv-contact a{color:var(--shk);text-decoration:none}
+
+.cv-grid{display:grid;grid-template-columns:1fr 2fr;gap:2rem;align-items:start}
+@media(max-width:640px){.cv-grid{grid-template-columns:1fr}}
+
+.cv-section{margin-bottom:1.8rem}
+.cv-sec-title{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;border-bottom:1px solid rgba(200,169,110,.2);padding-bottom:.35rem;margin-bottom:1rem}
+
+.skill-pill{display:inline-block;border:1px solid rgba(200,169,110,.22);color:var(--txt2);font-size:.73rem;padding:.2rem .6rem;border-radius:2px;margin:.2rem .2rem 0 0}
+.lang-bar{margin:.5rem 0}
+.lang-name{font-size:.8rem;color:var(--txt2);margin-bottom:.3rem;display:flex;justify-content:space-between}
+.bar-track{height:5px;background:rgba(200,169,110,.12);border-radius:3px}
+.bar-fill{height:5px;background:linear-gradient(90deg,var(--shk),var(--gold));border-radius:3px}
+
+.cv-item{padding:.75rem 0;border-bottom:1px solid rgba(200,169,110,.1)}
+.cv-item:last-child{border-bottom:none}
+.cv-item-title{font-family:'Cinzel',serif;font-size:.9rem;color:var(--gold2);font-weight:600}
+.cv-item-sub{font-size:.8rem;color:var(--shk);margin:.15rem 0}
+.cv-item-desc{font-size:.82rem;color:var(--txt2);line-height:1.6;margin-top:.3rem}
+.cv-period{font-size:.72rem;color:var(--txt3);letter-spacing:.06em}
+
+.cv-dl-btn{display:inline-flex;align-items:center;gap:.6rem;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:.85rem 2rem;border:1px solid var(--gold);color:var(--gold2);background:transparent;cursor:pointer;transition:background .2s,color .2s;margin-top:2rem}
+.cv-dl-btn:hover{background:var(--gold);color:var(--bg)}
+
+/* ════════════════════════════════════════
+   §4 PROYECTOS
+════════════════════════════════════════ */
+#projects .proj-list{display:flex;flex-direction:column;gap:1rem;max-width:820px;margin:0 auto}
+.proj-card{display:grid;grid-template-columns:auto 1fr auto;gap:1.2rem;align-items:start;background:var(--panel2);border:1px solid rgba(200,169,110,.14);border-left:3px solid var(--shk);padding:1.4rem 1.6rem;text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.proj-card:hover{background:rgba(79,195,200,.05);border-color:var(--shk2)}
+.proj-card.side{border-left-color:var(--gold)}
+.proj-icon{font-size:1.9rem;padding-top:.1rem}
+.proj-type{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.2em;color:var(--shk);text-transform:uppercase;margin-bottom:.25rem}
+.proj-card.side .proj-type{color:var(--gold)}
+.proj-name{font-family:'Cinzel',serif;font-size:clamp(.95rem,1.8vw,1.15rem);color:var(--gold2);margin-bottom:.35rem}
+.proj-desc{font-size:.86rem;color:var(--txt2);line-height:1.62}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem}
+.ptag{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .5rem;border:1px solid rgba(200,169,110,.22);color:var(--txt2);border-radius:2px}
+.proj-status{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.1em;color:var(--shk);text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:.3rem}
+.proj-status::before{content:'✓'}
+.proj-card.side .proj-status{color:var(--gold)}
+@media(max-width:560px){.proj-card{grid-template-columns:auto 1fr}.proj-status{display:none}}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:2rem 5vw;border-top:1px solid rgba(200,169,110,.1);font-size:.72rem;color:var(--txt3);letter-spacing:.07em}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <a class="mark" href="#hero">ADRIÁN DURÁN</a>
+  <nav>
+    <a href="#hero">Inicio</a>
+    <a href="#game-section">Juego</a>
+    <a href="#cv">CV</a>
+    <a href="#projects">Proyectos</a>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════
+     §1  PRESENTACIÓN
+══════════════════════════════════════ -->
+<section id="hero" class="topo">
+  <!-- Sheikah eye SVG -->
+  <svg class="hero-sheikah r" viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="110" rx="145" ry="98" stroke="#4FC3C8" stroke-width="1.2"/>
+    <ellipse cx="150" cy="110" rx="108" ry="68" stroke="#4FC3C8" stroke-width=".9" opacity=".7"/>
+    <circle  cx="150" cy="110" r="48" stroke="#4FC3C8" stroke-width="1.5" opacity=".9"/>
+    <circle  cx="150" cy="110" r="28" fill="rgba(79,195,200,.15)" stroke="#4FC3C8" stroke-width="1.2"/>
+    <circle  cx="150" cy="110" r="13" fill="rgba(79,195,200,.3)"/>
+    <line x1="150" y1="62" x2="150" y2="158" stroke="#4FC3C8" stroke-width=".7" opacity=".6"/>
+    <polygon points="150,158 143,143 157,143" fill="#4FC3C8" opacity=".6"/>
+    <polygon points="150,56 142,42 158,42" fill="none" stroke="#4FC3C8" stroke-width=".7" opacity=".5"/>
+    <polygon points="50,140 38,162 62,162" fill="none" stroke="#4FC3C8" stroke-width=".7" opacity=".4"/>
+    <polygon points="250,140 238,162 262,162" fill="none" stroke="#4FC3C8" stroke-width=".7" opacity=".4"/>
+  </svg>
+
+  <h1 class="hero-name r">Adrián Durán<br/>Jiménez</h1>
+  <p class="hero-sub r">Estudiante · Colegio Técnico COTEPECOS</p>
+
+  <div class="profile-grid r">
+    <div class="pcard">
+      <div class="pcard-label">Aspiración</div>
+      <div class="pcard-val">Desarrollador <strong>Full Stack</strong> enfocado en bases de datos y análisis de datos</div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Gustos</div>
+      <div class="pcard-val">Tocar guitarra · Bases de datos · Código en <strong>Python y Java</strong></div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Acerca de mí</div>
+      <div class="pcard-val">Persona asertiva, creativa, <strong>líder</strong>, amable y siempre en busca de aprender más</div>
+    </div>
+    <div class="pcard">
+      <div class="pcard-label">Disgustos</div>
+      <div class="pcard-val">Gente mal educada · <strong>Los deploys los viernes</strong></div>
+    </div>
+  </div>
+
+  <div class="quote-block r">
+    <blockquote>"Las palabras más importantes que puede decir un hombre son <strong>Lo haré mejor</strong>"</blockquote>
+    <cite>— Dalinar Kholin · Juramentada</cite>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     §2  JUEGO PIXEL ART
+══════════════════════════════════════ -->
+<section id="game-section">
+  <div class="ew r">Mini juego</div>
+  <h2 class="st r">El Héroe de COTEPECOS</h2>
+  <div class="div r"></div>
+
+  <div class="game-wrap r">
+    <canvas id="game-canvas" width="560" height="240"></canvas>
+    <div class="game-hud">
+      <span id="hud-hp">❤❤❤</span>
+      <span id="hud-score">Enemigos: 0</span>
+      <span id="hud-ammo">🔵🔵🔵🔵🔵</span>
+    </div>
+    <div class="game-msg" id="game-msg">Cargando intro…</div>
+    <div class="game-controls">
+      <kbd>A / ←</kbd> <kbd>D / →</kbd> <kbd>W / ↑</kbd> <kbd>S / ↓</kbd>
+      <kbd>Espacio · Disparar</kbd>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     §3  CV
+══════════════════════════════════════ -->
+<section id="cv">
+  <div class="cv-inner">
+    <div class="ew r">Hoja de vida</div>
+    <h2 class="st r">Currículum Vitae</h2>
+    <div class="div r"></div>
+
+    <div class="cv-header r">
+      <div class="cv-name">Adrián Josué Durán Jiménez</div>
+      <div class="cv-role">Estudiante Técnico en Desarrollo Web</div>
+      <div class="cv-contact">
+        adrixpro281@gmail.com &nbsp;·&nbsp;
+        <a href="https://github.com/Adrix1412" target="_blank">github.com/Adrix1412</a> &nbsp;·&nbsp;
+        Ciudad Colón, Costa Rica
+      </div>
+    </div>
+
+    <div class="cv-grid r">
+      <!-- Columna izquierda -->
+      <div>
+        <div class="cv-section">
+          <div class="cv-sec-title">Habilidades técnicas</div>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">HTML5 / CSS3</span>
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">Vite</span>
+          <span class="skill-pill">Tailwind</span>
+          <span class="skill-pill">Django</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Express</span>
+          <span class="skill-pill">SQLite</span>
+          <span class="skill-pill">PostgreSQL</span>
+          <span class="skill-pill">Git / GitHub</span>
+          <span class="skill-pill">Railway</span>
+          <span class="skill-pill">Vercel</span>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-sec-title">Idiomas</div>
+          <div class="lang-bar">
+            <div class="lang-name"><span>Español</span><span>Nativo</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="lang-bar">
+            <div class="lang-name"><span>Inglés</span><span>Intermedio</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-sec-title">Cursos adicionales</div>
+          <div class="cv-item">
+            <div class="cv-item-title">Python Fundamentals 1</div>
+            <div class="cv-item-sub">Cisco NetAcad</div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-item-title">Networking Essentials</div>
+            <div class="cv-item-sub">Cisco NetAcad</div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-item-title">AI For Everyone · Ethics</div>
+            <div class="cv-item-sub">IBM SkillsBuild</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha -->
+      <div>
+        <div class="cv-section">
+          <div class="cv-sec-title">Perfil profesional</div>
+          <p style="font-size:.85rem;color:var(--txt2);line-height:1.7">
+            Estudiante de último año de la carrera técnica en Desarrollo Web en COTEPECOS.
+            Construyo aplicaciones full-stack desde el backend (Django, Node.js, bases de datos SQL)
+            hasta la interfaz (React, Tailwind). Apasionado por el análisis de datos, la arquitectura
+            de software limpia y los proyectos con identidad visual fuerte. Listo para práctica
+            profesional en <strong style="color:var(--gold2)">septiembre–octubre 2026</strong>.
+          </p>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-sec-title">Educación</div>
+          <div class="cv-item">
+            <div class="cv-item-title">Técnico en Desarrollo Web</div>
+            <div class="cv-item-sub">COTEPECOS — Ciudad Colón, Costa Rica</div>
+            <div class="cv-period">2023 – 2026 (en curso · 11° año)</div>
+            <div class="cv-item-desc">Desarrollo de aplicaciones web full-stack, bases de datos relacionales, programación en Python y JavaScript, redes y administración de sistemas.</div>
+          </div>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-sec-title">Proyectos destacados</div>
+          <div class="cv-item">
+            <div class="cv-item-title">GroupQuiz</div>
+            <div class="cv-item-sub">Django · React · WebSockets · DRF</div>
+            <div class="cv-item-desc">Quiz colaborativo en tiempo real por equipos con 18 poderes únicos. Backend en Django Channels, frontend en React + Vite.</div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-item-title">Códice</div>
+            <div class="cv-item-sub">Node.js · Express · SQLite · React · Tailwind</div>
+            <div class="cv-item-desc">Catálogo de biblioteca full-stack con CRUD completo, dashboard con estadísticas y carrusel de destacados.</div>
+          </div>
+          <div class="cv-item">
+            <div class="cv-item-title">Alicia · IA Local</div>
+            <div class="cv-item-sub">Python · Ollama · TTS/STT · SQLite</div>
+            <div class="cv-item-desc">Asistente de inteligencia artificial 100% local con memoria persistente, síntesis de voz y reconocimiento de habla.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center" class="r">
+      <a class="cv-dl-btn" id="cv-btn" href="#">
+        ↓ &nbsp; Descargar CV en PDF
+      </a>
+      <p style="font-size:.72rem;color:var(--txt3);margin-top:.7rem">PDF disponible próximamente — enlace en actualización</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     §4  PROYECTOS
+══════════════════════════════════════ -->
+<section id="projects" class="topo">
+  <div class="ew r">Registro de misiones</div>
+  <h2 class="st r">Proyectos</h2>
+  <div class="div r"></div>
+
+  <div class="proj-list">
+
+    <a class="proj-card r" href="https://github.com/Adrix1412/groupquiz" target="_blank" rel="noopener">
+      <div class="proj-icon">🎮</div>
+      <div>
+        <div class="proj-type">Misión principal</div>
+        <div class="proj-name">GroupQuiz</div>
+        <div class="proj-desc">Quiz colaborativo en tiempo real estilo Kahoot pero por equipos. Sistema de 18 poderes únicos (SELF / GROUP / ATTACK) que cambian la estrategia cada ronda. WebSockets con Django Channels, REST API con DRF, frontend en React + Vite con CSS cyberpunk.</div>
+        <div class="proj-tags">
+          <span class="ptag">Django</span><span class="ptag">DRF</span>
+          <span class="ptag">Channels</span><span class="ptag">React</span>
+          <span class="ptag">WebSockets</span><span class="ptag">Python</span>
+        </div>
+      </div>
+      <div class="proj-status">Completada</div>
+    </a>
+
+    <a class="proj-card r" href="https://github.com/Adrix1412/codice" target="_blank" rel="noopener">
+      <div class="proj-icon">📚</div>
+      <div>
+        <div class="proj-type">Misión principal</div>
+        <div class="proj-name">Códice</div>
+        <div class="proj-desc">Catálogo de biblioteca full-stack con CRUD completo para libros, autores y géneros. Dashboard con estadísticas en tiempo real, carrusel de destacados y filtros avanzados. Diseño tipo catálogo de papel con paleta pastel.</div>
+        <div class="proj-tags">
+          <span class="ptag">Node.js</span><span class="ptag">Express</span>
+          <span class="ptag">SQLite</span><span class="ptag">React</span>
+          <span class="ptag">Tailwind</span><span class="ptag">Vite</span>
+        </div>
+      </div>
+      <div class="proj-status">Completada</div>
+    </a>
+
+    <a class="proj-card side r" href="https://github.com/Adrix1412/Sistema-De-Conexion-COTE" target="_blank" rel="noopener">
+      <div class="proj-icon">🏫</div>
+      <div>
+        <div class="proj-type">Misión secundaria</div>
+        <div class="proj-name">Conexión Cote</div>
+        <div class="proj-desc">Sistema de gestión de talleres escolares desarrollado para COTEPECOS. Manejo de inscripciones, autenticación por sesión y panel administrativo. Deployado en Railway con volumen persistente de SQLite.</div>
+        <div class="proj-tags">
+          <span class="ptag">Node.js</span><span class="ptag">Express</span>
+          <span class="ptag">SQLite</span><span class="ptag">Railway</span>
+        </div>
+      </div>
+      <div class="proj-status">Completada</div>
+    </a>
+
+    <div class="proj-card side r" style="cursor:default;opacity:.65">
+      <div class="proj-icon">🤖</div>
+      <div>
+        <div class="proj-type">Misión en progreso</div>
+        <div class="proj-name">Alicia · IA Local</div>
+        <div class="proj-desc">Asistente de inteligencia artificial 100% local corriendo en mi propia máquina. Ollama + Llama 3.2 como modelo de lenguaje, Kokoro TTS para síntesis de voz, faster-whisper para reconocimiento de habla. Memoria persistente en SQLite y personalidad sarcástica configurable.</div>
+        <div class="proj-tags">
+          <span class="ptag">Python</span><span class="ptag">Ollama</span>
+          <span class="ptag">TTS / STT</span><span class="ptag">SQLite</span>
+        </div>
+      </div>
+      <div class="proj-status" style="color:var(--gold);opacity:.8">En progreso</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Adrián Josué Durán Jiménez · COTEPECOS · Ciudad Colón, Costa Rica
+</footer>
+
+<!-- ══════════════════════════════════════
+     MOTOR DEL JUEGO PIXEL ART
+══════════════════════════════════════ -->
+<script>
+(function(){
+const canvas = document.getElementById('game-canvas');
+const ctx    = canvas.getContext('2d');
+const W = 560, H = 240;
+const TILE = 16;
+const msg  = document.getElementById('game-msg');
+const hudHp    = document.getElementById('hud-hp');
+const hudScore = document.getElementById('hud-score');
+const hudAmmo  = document.getElementById('hud-ammo');
+
+/* ── PALETA PIXEL ── */
+const C = {
+  sky:'#0a1a0a', ground:'#2d4a1e', ground2:'#1e3212',
+  grass:'#3a6626', grass2:'#4a7c30',
+  trunk:'#5c3a1e', brick:'#8b4513', brick2:'#6b3410',
+  player:'#d4a050', playerHair:'#1a1008', playerShirt:'#4a7ec8', playerPants:'#8b6914',
+  playerShoe:'#2a1808', playerSkin:'#f0c080',
+  zombie:'#6a8a4a', zombieShirt:'#556644', zombieEye:'#ff3030',
+  skeleton:'#e8e0c8', skeletonEye:'#333', skeletonJaw:'#bbb',
+  bullet:'#4FC3C8', bulletGlow:'#7edde0',
+  blood:'#cc2222', flash:'rgba(255,255,200,.35)',
+  hpBar:'#cc3333', hpFull:'#ee4444',
+  ui:'rgba(0,0,0,.55)', uiText:'#E8D5A0',
+};
+
+/* ── MAPA (16 tiles, fila visual) ── */
+const FLOOR_Y = H - 36;
+
+/* ── ESTADO ── */
+let state = 'intro';   // intro | play | win | lose
+let introTimer = 0;
+let killCount = 0;
+
+const player = {
+  x:60, y:FLOOR_Y - 28, w:12, h:22,
+  vx:0, vy:0, onGround:true,
+  dir:1, frame:0, animT:0,
+  hp:3, maxHp:3,
+  ammo:5, maxAmmo:5, reloadT:0,
+  shootCooldown:0,
+  invincible:0,
+};
+
+const enemies = [];
+const bullets = [];
+const particles = [];
+
+function spawnEnemy(){
+  const type = Math.random() < .55 ? 'zombie' : 'skeleton';
+  const fromLeft = player.x > W/2;
+  enemies.push({
+    type, hp: type==='skeleton' ? 2:1,
+    x: fromLeft ? W+10 : -30,
+    y: FLOOR_Y - (type==='skeleton'?30:26),
+    w:14, h: type==='skeleton'?30:26,
+    dir: fromLeft ? -1:1,
+    vx: (type==='skeleton'?0.7:0.55)*(fromLeft?-1:1),
+    frame:0, animT:0, dead:false, deathT:0,
+  });
+}
+
+let spawnTimer = 160;
+let spawnInterval = 180;
+
+/* ── CONTROLES ── */
+const keys = {};
+window.addEventListener('keydown', e=>{
+  keys[e.code]=true;
+  if(state==='intro'){ state='play'; msg.textContent=''; }
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
+});
+window.addEventListener('keyup', e=>{ keys[e.code]=false; });
+
+/* Touch básico (swipe left/right, tap = shoot) */
+let touchStartX=0, touchStartY=0;
+canvas.addEventListener('touchstart', e=>{
+  if(state==='intro'){ state='play'; msg.textContent=''; }
+  touchStartX=e.touches[0].clientX; touchStartY=e.touches[0].clientY;
+  keys['Space']=true; e.preventDefault();
+},{passive:false});
+canvas.addEventListener('touchend', e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=e.changedTouches[0].clientY-touchStartY;
+  if(Math.abs(dx)>Math.abs(dy)){
+    if(dx>20){ keys['KeyD']=true; setTimeout(()=>keys['KeyD']=false,180); }
+    else if(dx<-20){ keys['KeyA']=true; setTimeout(()=>keys['KeyA']=false,180); }
+  } else if(dy<-30){
+    keys['ArrowUp']=true; setTimeout(()=>keys['ArrowUp']=false,100);
+  }
+  keys['Space']=false;
+},{passive:false});
+
+/* ── PARTÍCULAS ── */
+function spawnParticles(x,y,col,n){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2;
+    const spd=.8+Math.random()*2;
+    particles.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd-1,
+      life:1, col, size:1.5+Math.random()*2});
+  }
+}
+
+/* ══════════════════════════════════
+   DIBUJADO — PERSONAJE
+══════════════════════════════════ */
+function drawPlayer(p){
+  const x=Math.round(p.x), y=Math.round(p.y);
+  const flip = p.dir < 0;
+  ctx.save();
+  if(flip){ ctx.translate(x+p.w,0); ctx.scale(-1,1); }
+  const ox = flip?0:x;
+
+  // Pelo negro (cabeza)
+  ctx.fillStyle=C.playerHair;
+  ctx.fillRect(ox+2,y,8,5);
+  // Piel cara
+  ctx.fillStyle=C.playerSkin;
+  ctx.fillRect(ox+2,y+3,8,7);
+  // Ojos
+  ctx.fillStyle='#1a1008';
+  ctx.fillRect(ox+4,y+5,2,2);
+  ctx.fillRect(ox+8,y+5,2,2);
+  // Camisa casual azul
+  ctx.fillStyle=C.playerShirt;
+  ctx.fillRect(ox+1,y+10,10,8);
+  // Brazos
+  ctx.fillStyle=C.playerSkin;
+  ctx.fillRect(ox,y+10,2,6);
+  ctx.fillRect(ox+10,y+10,2,6);
+  // Pistola (mano derecha)
+  ctx.fillStyle='#444';
+  ctx.fillRect(ox+11,y+12,5,3);
+  ctx.fillStyle='#222';
+  ctx.fillRect(ox+15,y+13,3,2);
+  // Pantalón
+  ctx.fillStyle=C.playerPants;
+  const legOff = (p.frame===1&&p.onGround)?1:0;
+  ctx.fillRect(ox+1,y+18,4,7+legOff);
+  ctx.fillRect(ox+7,y+18,4,7-legOff);
+  // Zapatos
+  ctx.fillStyle=C.playerShoe;
+  ctx.fillRect(ox+1,y+24+legOff,5,3);
+  ctx.fillRect(ox+6,y+24-legOff,5,3);
+
+  ctx.restore();
+}
+
+/* ══════════════════════════════════
+   DIBUJADO — ZOMBIE
+══════════════════════════════════ */
+function drawZombie(e){
+  const x=Math.round(e.x), y=Math.round(e.y);
+  const flip = e.dir > 0;
+  ctx.save();
+  if(flip){ ctx.translate(x+e.w,0); ctx.scale(-1,1); }
+  const ox = flip?0:x;
+
+  // Cabeza verde
+  ctx.fillStyle=C.zombie;
+  ctx.fillRect(ox+1,y,12,10);
+  // Ojos rojos
+  ctx.fillStyle=C.zombieEye;
+  ctx.fillRect(ox+2,y+3,3,2);
+  ctx.fillRect(ox+8,y+3,3,2);
+  // Boca
+  ctx.fillStyle='#3a3a1a';
+  ctx.fillRect(ox+3,y+7,7,2);
+  // Cuerpo
+  ctx.fillStyle=C.zombieShirt;
+  ctx.fillRect(ox+1,y+10,12,10);
+  // Brazos extendidos
+  ctx.fillStyle=C.zombie;
+  ctx.fillRect(ox-3,y+10,4,3);
+  ctx.fillRect(ox+13,y+10,4,3);
+  // Patas
+  const lOff = (e.frame===1)?2:-2;
+  ctx.fillStyle='#3a4a2a';
+  ctx.fillRect(ox+2,y+20,4,8+lOff);
+  ctx.fillRect(ox+8,y+20,4,8-lOff);
+  ctx.fillStyle='#2a2a12';
+  ctx.fillRect(ox+1,y+27+lOff,5,2);
+  ctx.fillRect(ox+7,y+27-lOff,5,2);
+
+  ctx.restore();
+}
+
+/* ══════════════════════════════════
+   DIBUJADO — ESQUELETO
+══════════════════════════════════ */
+function drawSkeleton(e){
+  const x=Math.round(e.x), y=Math.round(e.y);
+  const flip = e.dir > 0;
+  ctx.save();
+  if(flip){ ctx.translate(x+e.w,0); ctx.scale(-1,1); }
+  const ox = flip?0:x;
+
+  // Cráneo
+  ctx.fillStyle=C.skeleton;
+  ctx.fillRect(ox+1,y,12,12);
+  // Cuencas de ojos
+  ctx.fillStyle=C.skeletonEye;
+  ctx.fillRect(ox+2,y+3,4,4);
+  ctx.fillRect(ox+8,y+3,4,4);
+  // Luz en ojos
+  ctx.fillStyle='rgba(79,195,200,.8)';
+  ctx.fillRect(ox+3,y+4,2,2);
+  ctx.fillRect(ox+9,y+4,2,2);
+  // Mandíbula
+  ctx.fillStyle=C.skeleton;
+  ctx.fillRect(ox+2,y+10,10,5);
+  ctx.fillStyle=C.skeletonJaw;
+  ctx.fillRect(ox+3,y+12,2,2);
+  ctx.fillRect(ox+6,y+12,2,2);
+  ctx.fillRect(ox+9,y+12,2,2);
+  // Columna / cuerpo
+  ctx.fillStyle=C.skeleton;
+  ctx.fillRect(ox+5,y+15,4,12);
+  // Costillas
+  ctx.fillStyle='rgba(200,190,180,.6)';
+  ctx.fillRect(ox+2,y+17,3,2); ctx.fillRect(ox+9,y+17,3,2);
+  ctx.fillRect(ox+2,y+21,3,2); ctx.fillRect(ox+9,y+21,3,2);
+  // Brazos hueso
+  const armOff = (e.frame===1)?-2:0;
+  ctx.fillStyle=C.skeleton;
+  ctx.fillRect(ox-2,y+15+armOff,4,8);
+  ctx.fillRect(ox+12,y+15-armOff,4,8);
+  // Piernas
+  const lOff = (e.frame===1)?2:-2;
+  ctx.fillRect(ox+2,y+27,4,9+lOff);
+  ctx.fillRect(ox+8,y+27,4,9-lOff);
+  // Pies
+  ctx.fillRect(ox+1,y+35+lOff,6,2);
+  ctx.fillRect(ox+7,y+35-lOff,6,2);
+
+  ctx.restore();
+}
+
+/* ══════════════════════════════════
+   DIBUJADO — ESCENARIO
+══════════════════════════════════ */
+function drawWorld(camX){
+  // Cielo nocturno
+  ctx.fillStyle='#060e06';
+  ctx.fillRect(0,0,W,FLOOR_Y);
+  // Estrellas (fijas, no siguen cámara)
+  ctx.fillStyle='rgba(200,200,255,.7)';
+  const stars=[[30,20],[80,40],[120,15],[200,35],[280,18],[350,45],[420,28],[500,12],[540,38]];
+  stars.forEach(([sx,sy])=>{ ctx.fillRect(sx,sy,1,1); });
+  // Luna
+  ctx.fillStyle='#e8d880';
+  ctx.beginPath(); ctx.arc(W-60,30,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#060e06';
+  ctx.beginPath(); ctx.arc(W-54,26,10,0,Math.PI*2); ctx.fill();
+
+  // Suelo (tiles)
+  const tileOff = ((-camX)%TILE+TILE)%TILE;
+  for(let tx=-TILE; tx<W+TILE; tx+=TILE){
+    const bx = tx+tileOff;
+    ctx.fillStyle=C.ground;
+    ctx.fillRect(bx, FLOOR_Y, TILE, H-FLOOR_Y);
+    ctx.fillStyle=C.ground2;
+    ctx.fillRect(bx+1, FLOOR_Y+1, TILE-2, H-FLOOR_Y-2);
+    ctx.fillStyle=C.grass;
+    ctx.fillRect(bx, FLOOR_Y, TILE, 4);
+    ctx.fillStyle=C.grass2;
+    ctx.fillRect(bx+2, FLOOR_Y, TILE-4, 2);
+  }
+
+  // Árboles decorativos (mundo) - posiciones absolutas transformadas a pantalla
+  const trees=[100,280,460,620,800,960];
+  trees.forEach(tx=>{
+    const sx = tx - camX;
+    if(sx < -30 || sx > W+30) return;
+    ctx.fillStyle=C.trunk;
+    ctx.fillRect(sx+6,FLOOR_Y-32,6,32);
+    ctx.fillStyle='#1e4412';
+    ctx.fillRect(sx-2,FLOOR_Y-56,22,28);
+    ctx.fillStyle='#2a5a18';
+    ctx.fillRect(sx+2,FLOOR_Y-68,14,16);
+  });
+
+  // Ruinas decorativas
+  const ruins=[200,500,760];
+  ruins.forEach(rx=>{
+    const sx=rx-camX;
+    if(sx<-40||sx>W+40) return;
+    ctx.fillStyle=C.brick;
+    ctx.fillRect(sx,FLOOR_Y-20,24,20);
+    ctx.fillStyle=C.brick2;
+    ctx.fillRect(sx+2,FLOOR_Y-18,20,18);
+    ctx.fillStyle=C.brick;
+    ctx.fillRect(sx+4,FLOOR_Y-28,8,10);
+  });
+}
+
+/* ══════════════════════════════════
+   DIBUJADO — HUD EN CANVAS
+══════════════════════════════════ */
+function drawHUD(){
+  // HP
+  let hpStr='';
+  for(let i=0;i<player.maxHp;i++) hpStr += i<player.hp?'❤':'🖤';
+  hudHp.textContent=hpStr;
+  hudScore.textContent='Eliminados: '+killCount;
+  // Ammo
+  let amStr='';
+  for(let i=0;i<player.maxAmmo;i++) amStr += i<player.ammo?'🔵':'⚫';
+  hudAmmo.textContent=amStr;
+}
+
+/* ══════════════════════════════════
+   LÓGICA PRINCIPAL
+══════════════════════════════════ */
+let camX = 0;
+let tick = 0;
+
+function update(){
+  tick++;
+
+  /* -- Intro auto-move -- */
+  if(state==='intro'){
+    introTimer++;
+    if(introTimer===1) msg.textContent='[ Auto-intro: el héroe aparece… ]';
+    // Mueve solo hacia la derecha
+    player.vx = 1.2;
+    if(introTimer >= 180){ state='play'; msg.textContent='¡Controla al héroe y elimina a los enemigos!'; }
+  }
+
+  if(state==='play'){
+    // Spawn
+    spawnTimer--;
+    if(spawnTimer<=0 && enemies.filter(e=>!e.dead).length<6){
+      spawnEnemy();
+      spawnTimer = Math.max(80, spawnInterval - killCount*8);
+    }
+
+    // Controles jugador
+    const sp = 1.8;
+    player.vx = 0;
+    if(keys['KeyA']||keys['ArrowLeft'])  { player.vx=-sp; player.dir=-1; }
+    if(keys['KeyD']||keys['ArrowRight']) { player.vx= sp; player.dir= 1; }
+    if((keys['ArrowUp']||keys['KeyW']||keys['Space'])&&player.onGround){
+      // Salto solo con W/ArrowUp, espacio = disparo
+    }
+    if((keys['ArrowUp']||keys['KeyW'])&&player.onGround){
+      player.vy=-5.5; player.onGround=false;
+    }
+    // Disparo
+    if(keys['Space']){
+      if(player.shootCooldown<=0 && player.ammo>0){
+        bullets.push({
+          x:player.x+(player.dir>0?player.w+2:- 8),
+          y:player.y+13,
+          vx:player.dir*7, vy:0, life:60,
+        });
+        player.ammo--;
+        player.shootCooldown=18;
+        if(player.ammo<=0){ player.reloadT=90; msg.textContent='Recargando…'; }
+      }
+    }
+    if(player.shootCooldown>0) player.shootCooldown--;
+    if(player.reloadT>0){
+      player.reloadT--;
+      if(player.reloadT<=0){ player.ammo=player.maxAmmo; msg.textContent='Recargado!'; setTimeout(()=>{ if(state==='play') msg.textContent=''; },1000); }
+    }
+
+    // Física jugador
+    player.vy += .32;
+    player.x += player.vx;
+    player.y += player.vy;
+    // límites mundo
+    player.x = Math.max(0, Math.min(980-player.w, player.x));
+    if(player.y >= FLOOR_Y-player.h){ player.y=FLOOR_Y-player.h; player.vy=0; player.onGround=true; }
+    else player.onGround=false;
+
+    // Animación jugador
+    player.animT++;
+    if(player.animT%12===0 && (player.vx!==0||!player.onGround)) player.frame^=1;
+    if(player.vx===0&&player.onGround) player.frame=0;
+
+    // Invincibilidad
+    if(player.invincible>0) player.invincible--;
+
+    // Enemigos
+    enemies.forEach(e=>{
+      if(e.dead){ e.deathT--; return; }
+      // Moverse hacia jugador
+      const dx = player.x - e.x;
+      e.dir = dx>0?1:-1;
+      e.x += e.vx;
+      // Física
+      const ey = FLOOR_Y-e.h;
+      if(e.y>ey){ e.y=ey; }
+      e.y=ey; // siempre en suelo por ahora
+      // Límites
+      e.x=Math.max(-20,Math.min(1010,e.x));
+      // Animación
+      e.animT++;
+      if(e.animT%18===0) e.frame^=1;
+      // Daño al jugador (colisión)
+      if(player.invincible<=0){
+        const overlapX = player.x+player.w>e.x && player.x<e.x+e.w;
+        const overlapY = player.y+player.h>e.y && player.y<e.y+e.h;
+        if(overlapX&&overlapY){
+          player.hp--;
+          player.invincible=80;
+          spawnParticles(player.x+6,player.y+10,C.blood,8);
+          if(player.hp<=0){ state='lose'; msg.textContent='☠ Has caído — recarga la página para intentarlo de nuevo'; }
+        }
+      }
+    });
+
+    // Balas
+    bullets.forEach(b=>{ b.x+=b.vx; b.y+=b.vy; b.life--; });
+    // Colisión bala-enemigo
+    bullets.forEach(b=>{
+      if(b.life<=0) return;
+      enemies.forEach(e=>{
+        if(e.dead) return;
+        if(b.x>e.x&&b.x<e.x+e.w&&b.y>e.y&&b.y<e.y+e.h){
+          e.hp--;
+          b.life=0;
+          spawnParticles(b.x,b.y,C.blood,6);
+          if(e.hp<=0){
+            e.dead=true; e.deathT=30;
+            killCount++;
+            spawnParticles(e.x+7,e.y+10,C.blood,12);
+            if(killCount>=10){ state='win'; msg.textContent='🏆 ¡Victoria! Derrotaste a todos los enemigos de Hyrule'; }
+          }
+        }
+      });
+    });
+
+    // Limpiar muertos / balas expiradas
+    for(let i=enemies.length-1;i>=0;i--){ if(enemies[i].dead&&enemies[i].deathT<=0) enemies.splice(i,1); }
+    for(let i=bullets.length-1;i>=0;i--){ if(bullets[i].life<=0) bullets.splice(i,1); }
+  }
+
+  // Cámara suave
+  const targetCam = player.x - W/2 + player.w/2;
+  camX += (targetCam-camX)*.12;
+  camX = Math.max(0, Math.min(1000-W, camX));
+
+  // Partículas
+  particles.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.life-=.04; });
+  for(let i=particles.length-1;i>=0;i--){ if(particles[i].life<=0) particles.splice(i,1); }
+}
+
+/* ══════════════════════════════════
+   RENDER PRINCIPAL
+══════════════════════════════════ */
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  drawWorld(camX);
+
+  ctx.save();
+  ctx.translate(-Math.round(camX),0);
+
+  // Enemigos (detrás del jugador)
+  enemies.forEach(e=>{
+    if(e.dead&&e.deathT>0){
+      ctx.globalAlpha=e.deathT/30;
+      if(e.type==='zombie') drawZombie(e);
+      else drawSkeleton(e);
+      ctx.globalAlpha=1; return;
+    }
+    if(!e.dead){
+      if(e.type==='zombie') drawZombie(e);
+      else drawSkeleton(e);
+      // Barra de HP enemigo
+      if(e.hp>1){
+        ctx.fillStyle='#333'; ctx.fillRect(e.x,e.y-6,e.w,3);
+        ctx.fillStyle='#cc2222'; ctx.fillRect(e.x,e.y-6,e.w*(e.hp/2),3);
+      }
+    }
+  });
+
+  // Jugador (parpadeo si invincible)
+  if(player.invincible<=0 || Math.floor(tick/4)%2===0) drawPlayer(player);
+
+  // Balas
+  bullets.forEach(b=>{
+    ctx.fillStyle=C.bullet;
+    ctx.fillRect(Math.round(b.x),Math.round(b.y),6,3);
+    ctx.fillStyle='rgba(79,195,200,.35)';
+    ctx.fillRect(Math.round(b.x)-2,Math.round(b.y)-1,10,5);
+  });
+
+  // Partículas
+  particles.forEach(p=>{
+    ctx.globalAlpha=p.life;
+    ctx.fillStyle=p.col;
+    ctx.fillRect(Math.round(p.x),Math.round(p.y),p.size,p.size);
+  });
+  ctx.globalAlpha=1;
+
+  ctx.restore();
+
+  // Overlay win/lose
+  if(state==='win'||state==='lose'){
+    ctx.fillStyle='rgba(0,0,0,.6)';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=state==='win'?'#E8D5A0':'#E05050';
+    ctx.font='bold 18px serif';
+    ctx.textAlign='center';
+    ctx.fillText(state==='win'?'¡Victoria!':'Has caído…', W/2, H/2-10);
+    ctx.fillStyle='#aaa';
+    ctx.font='12px sans-serif';
+    ctx.fillText('Recarga la página para jugar de nuevo', W/2, H/2+12);
+    ctx.textAlign='left';
+  }
+
+  // Intro vignette
+  if(state==='intro'){
+    ctx.fillStyle='rgba(0,0,0,'+Math.max(0,.7-introTimer/200)+')';
+    ctx.fillRect(0,0,W,H);
+  }
+
+  drawHUD();
+}
+
+/* ── LOOP ── */
+function loop(){ update(); draw(); requestAnimationFrame(loop); }
+loop();
+
+/* Intro automática: mover al personaje 3s antes de dar control */
+msg.textContent='Presiona cualquier tecla o toca la pantalla para comenzar';
+
+})();
+</script>
+
+<!-- ── SCROLL REVEAL + NAV ── -->
+<script>
+(function(){
+  const revEls = document.querySelectorAll('.r');
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('v'); io.unobserve(e.target); } });
+  },{threshold:.08,rootMargin:'0px 0px -20px 0px'});
+  revEls.forEach(el=>io.observe(el));
+  setTimeout(()=>revEls.forEach(el=>el.classList.add('v')),2500);
+
+  // Nav highlight
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('#topbar nav a');
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-180) cur=s.id; });
+    links.forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+cur?'var(--shk)':''; });
+  });
+
+  // CV button placeholder
+  document.getElementById('cv-btn').addEventListener('click',e=>{
+    e.preventDefault();
+    alert('Cuando tengas tu CV en PDF, súbelo al repositorio y reemplaza el href de este botón con el enlace directo al archivo.');
+  });
+})();
+</script>
+
+</body>
+</html>
